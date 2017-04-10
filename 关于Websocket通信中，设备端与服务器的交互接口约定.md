@@ -1,6 +1,8 @@
 双方接口皆以json串进行交互，基本形式如下：
+
 设备端->服务器：{'type':'xx','data':'xxx'}
 设备端端用type字段来确认要对服务器交互动作的内容，data字段来传递该动作的具体内容，type类型目前有：
+
 1.login,登录动作，data为{'name':'xx','token':'xx'}，name即为设备注册时的英文名称，token为平台发放的token，当设备登录到服务器后，进行登录动作，也只有进行了登录操作才能有其他type的动作：
 {     
      'type':'login',
@@ -40,6 +42,7 @@
 
 
 web端->服务器:
+
 1.userlogin:为web端登录到服务器的参数，name为用户id，token为另一个接口发送的remember_token， device_id为要控制的设备的id。
 {
      'type':'userlogin',
@@ -68,6 +71,7 @@ web端->服务器:
 }
 
 服务器到web端：
+
 1.response，登录信息返回，暂时无用，对于登录错误者，可以打印调试。
 
 2.send， 设备上传参数，与设备发送至服务器同。
@@ -101,7 +105,9 @@ web端->服务器:
 
 服务器->设备端：{'type':'xx','data':'xxx'}
 服务器到设备type有以下几种：
+
 1.control,为服务端对设备进行下行控制时传递的参数，data为{'functionname':'xx','param':[xxx]}，functionname为设备注册功能函数到服务器时指定的函数名称，param为函数调用所需的参数列表（一个数组），每一个参数包括paramname参数名、value参数值，例如下面这个切歌的函数，带有函数名nextsong，参数：下一首歌的名称和切歌的时间：
+
 {
      'type':'control',
      'data':{
